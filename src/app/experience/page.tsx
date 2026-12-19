@@ -363,11 +363,10 @@ const Experience = () => {
           </section>
 
           {/* Formação e certificações */}
-          <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
-            <section
-              className="rounded-2xl border border-border bg-card p-5 sm:p-6"
-              aria-labelledby="edu-title"
-            >
+          {/* Mesmo padrão da coluna "Experiência" (título fora do card) para
+              que títulos e cards das duas colunas fiquem alinhados */}
+          <aside className="space-y-8 lg:sticky lg:top-24 lg:self-start">
+            <section aria-labelledby="edu-title">
               <div className="mb-5 flex items-center gap-3">
                 <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
                   <GraduationCap size={20} aria-hidden />
@@ -376,9 +375,9 @@ const Experience = () => {
                   Formação
                 </h2>
               </div>
-              <ol className="divide-y divide-border">
+              <ol className="divide-y divide-border rounded-2xl border border-border bg-card px-5 py-1.5 sm:px-6">
                 {education.map((item) => (
-                  <li key={item.title} className="py-3.5 first:pt-0 last:pb-0">
+                  <li key={item.title} className="py-4">
                     {/* Status à direita do título: deixa claro o que está em curso */}
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
@@ -403,11 +402,8 @@ const Experience = () => {
               </ol>
             </section>
 
-            <section
-              className="rounded-2xl border border-border bg-card p-5 sm:p-6"
-              aria-labelledby="cert-title"
-            >
-              <div className="mb-4 flex items-center gap-3">
+            <section aria-labelledby="cert-title">
+              <div className="mb-5 flex items-center gap-3">
                 <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
                   <Award size={20} aria-hidden />
                 </span>
@@ -415,28 +411,30 @@ const Experience = () => {
                   Certificações
                 </h2>
               </div>
-              <ul className="space-y-3">
-                {certifications.map((cert) => (
-                  <li key={cert.name} className="flex gap-2.5">
-                    <Check size={15} aria-hidden className="mt-0.5 shrink-0 text-primary" />
-                    <div className="min-w-0">
-                      <p className="text-sm font-medium leading-snug">{cert.name}</p>
-                      <p className="text-xs text-muted-foreground">
-                        {cert.issuer}
-                        {cert.year && ` · ${cert.year}`}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-              <a
-                href="https://www.linkedin.com/in/waldston-santana/details/certifications/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 inline-flex text-sm font-medium text-primary hover:underline"
-              >
-                Ver todas no LinkedIn →
-              </a>
+              <div className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+                <ul className="space-y-3">
+                  {certifications.map((cert) => (
+                    <li key={cert.name} className="flex gap-2.5">
+                      <Check size={15} aria-hidden className="mt-0.5 shrink-0 text-primary" />
+                      <div className="min-w-0">
+                        <p className="text-sm font-medium leading-snug">{cert.name}</p>
+                        <p className="text-xs text-muted-foreground">
+                          {cert.issuer}
+                          {cert.year && ` · ${cert.year}`}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href="https://www.linkedin.com/in/waldston-santana/details/certifications/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex text-sm font-medium text-primary hover:underline"
+                >
+                  Ver todas no LinkedIn →
+                </a>
+              </div>
             </section>
           </aside>
         </div>
