@@ -3,6 +3,7 @@ import { Poppins } from "next/font/google";
 import "./globals.css";
 import Header from "./components/header";
 import { ThemeProvider } from "./components/themeProvider";
+import { siteUrl } from "./utils/site";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -11,19 +12,43 @@ const poppins = Poppins({
   display: "swap",
 });
 
-const siteUrl = "https://portifolio-2025.vercel.app";
+// Dados estruturados (schema.org) para o Google associar nome, cargo e perfis
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Waldston Santana",
+  url: siteUrl,
+  image: "https://avatars.githubusercontent.com/u/123845800?v=4",
+  jobTitle: "Analista de Desenvolvimento de Sistemas",
+  knowsAbout: [
+    "React",
+    "React Native",
+    "Next.js",
+    "Node.js",
+    "TypeScript",
+    "PostgreSQL",
+  ],
+  sameAs: [
+    "https://www.linkedin.com/in/waldston-santana/",
+    "https://github.com/Waldst0n",
+    "https://instagram.com/waldstonsantana",
+  ],
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Waldston Santana · Desenvolvedor Fullstack",
+    default: "Waldston Santana · Analista de Desenvolvimento de Sistemas",
     template: "%s · Waldston Santana",
   },
   description:
-    "Portfólio de Waldston Santana — Desenvolvedor Fullstack especializado em React, React Native, Next.js e Node.js.",
+    "Portfólio de Waldston Santana, Analista de Desenvolvimento de Sistemas e desenvolvedor full stack: Node.js (NestJS e AdonisJS), TypeScript, React, Next.js e React Native.",
   keywords: [
     "Waldston Santana",
-    "Desenvolvedor Fullstack",
+    "Analista de Desenvolvimento de Sistemas",
+    "Desenvolvedor Full Stack",
+    "NestJS",
+    "AdonisJS",
     "React",
     "React Native",
     "Next.js",
@@ -37,16 +62,17 @@ export const metadata: Metadata = {
     type: "website",
     locale: "pt_BR",
     url: siteUrl,
-    title: "Waldston Santana · Desenvolvedor Fullstack",
+    title: "Waldston Santana · Analista de Desenvolvimento de Sistemas",
     description:
-      "Desenvolvedor Fullstack apaixonado por criar soluções escaláveis e de alto desempenho com React, Next.js e Node.js.",
+      "Analista de Desenvolvimento de Sistemas e desenvolvedor full stack. Construo produtos de ponta a ponta com Node.js, TypeScript, React, Next.js e React Native.",
     siteName: "Portfólio de Waldston Santana",
   },
+  robots: { index: true, follow: true },
   twitter: {
     card: "summary_large_image",
-    title: "Waldston Santana · Desenvolvedor Fullstack",
+    title: "Waldston Santana · Analista de Desenvolvimento de Sistemas",
     description:
-      "Desenvolvedor Fullstack — React, React Native, Next.js e Node.js.",
+      "Analista de Desenvolvimento de Sistemas: Node.js, TypeScript, React, Next.js e React Native.",
   },
 };
 
@@ -58,6 +84,10 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" suppressHydrationWarning>
       <body className={`${poppins.variable} antialiased`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"

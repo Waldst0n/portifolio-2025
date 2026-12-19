@@ -25,8 +25,14 @@ const Header = () => {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
-  const isActive = (href: string) =>
-    !href.startsWith("http") && pathname === href;
+  const isActive = (href: string) => {
+    if (href.startsWith("http")) return false;
+    // A página de detalhes de um projeto também pertence a "Projetos"
+    if (href === "/projects") {
+      return pathname === href || pathname.startsWith("/projectDetails");
+    }
+    return pathname === href;
+  };
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60 md:mb-10">
